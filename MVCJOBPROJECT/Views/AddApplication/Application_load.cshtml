@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewBag.Title = "Application_load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Apply for this job</h2>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info">@TempData["msg"]</div>
+}
+@*//Show Job details*@
+<div class="card-p-3" style="width:50%">
+    <h4>@Model.Title</h4>
+    <p><b>Skills:</b>@Model.Skills</p>
+    <p><b>Experience:</b>@Model.Exp</p>
+    <p><b>Location:</b>@Model.Location</p>
+    <p><b>Salary:</b>@Model.Sal</p>
+</div>
+
+<br />
+@using (Html.BeginForm("Application_Click", "AddApplication", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.Hidden("cid", Session["cid"])
+    @Html.Hidden("jid", Session["jid"])
+
+    <div class="form-group">
+        <label><b>Upload Resume(PDF/DOC):</b></label>
+        <input type="file" name="file" class="form-control" required/>
+    </div>
+    <br/>
+    <button type="submit" class="btn btn-primary">Submit Application</button>
+    
+}
+

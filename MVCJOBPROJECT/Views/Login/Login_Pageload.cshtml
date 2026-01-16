@@ -1,0 +1,34 @@
+﻿@model MVCJOBPROJECT.Models.LoginInsert
+@{
+    ViewBag.Title = "Login_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Login Page</h2>
+
+<div>
+    @using (Html.BeginForm("Login_Click", "Login", FormMethod.Post))
+
+    {
+        <div>
+            <label>Username:</label>
+        </div>
+
+        <div>
+            @Html.TextBoxFor(m => m.Uname)
+            @Html.ValidationMessageFor(m => m.Uname)
+        </div>
+        <div>
+            <label>Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.password)
+            @Html.ValidationMessageFor(m => m.password)
+        </div>
+
+        <div>
+            <input type="submit" value="Login" />
+            @Html.DisplayFor(m => m.logmsg)
+        </div>
+    }
+</div>
